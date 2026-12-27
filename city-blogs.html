@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>City Blogs | Terry TreXler</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-name" href="index.html">Terry TreXler</a>
+    <button type="button" id="menu-button" aria-expanded="false" aria-controls="menu" aria-label="Menu">
+      <span class="bar"></span>
+      <span class="bar"></span>
+      <span class="bar"></span>
+    </button>
+    <nav id="menu" aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="city-blogs.html" aria-current="page">City Blogs</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>City Blogs</h1>
+    <p>Pick a category to narrow the list.</p>
+
+    <div id="city-filters" role="group" aria-label="Filter cities by category">
+      <button type="button" data-category="all">All</button>
+      <button type="button" data-category="beaches">Beaches</button>
+      <button type="button" data-category="history">History</button>
+      <button type="button" data-category="outdoors">Outdoors</button>
+    </div>
+
+    <!-- The cards are drawn by js/main.js from the cities array -->
+    <ul id="city-list"></ul>
+    <p id="city-empty" hidden>No cities in this category yet.</p>
+    <p id="city-count" role="status"></p>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Terry TreXler. All rights reserved.</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

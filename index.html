@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terry TreXler | City Blogs</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-name" href="index.html">Terry TreXler</a>
+    <button type="button" id="menu-button" aria-expanded="false" aria-controls="menu" aria-label="Menu">
+      <span class="bar"></span>
+      <span class="bar"></span>
+      <span class="bar"></span>
+    </button>
+    <nav id="menu" aria-label="Main">
+      <ul>
+        <li><a href="index.html" aria-current="page">Home</a></li>
+        <li><a href="city-blogs.html">City Blogs</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1><span aria-hidden="true">🇺🇸</span> Terry TreXler <span aria-hidden="true">🇺🇸</span></h1>
+      <!-- Screen readers get the full sentence. The typed copy is only for the eyes. -->
+      <p class="intro">
+        <span class="sr-only">USMC veteran and real estate coach, sharing what makes each city worth knowing.</span>
+        <span id="typed-intro" aria-hidden="true">USMC veteran and real estate coach, sharing what makes each city worth knowing.</span>
+      </p>
+      <p class="hero-links">
+        <a class="button" href="city-blogs.html">Explore the cities</a>
+        <a class="button button-outline" href="contact.html">Contact me</a>
+      </p>
+    </section>
+
+    <section>
+      <h2>About this blog</h2>
+      <p>Every city has its own personality. Here you'll find short introductions to cities in coastal Virginia, with a link to learn more about each one.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Terry TreXler. All rights reserved.</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
