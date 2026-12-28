@@ -38,6 +38,19 @@
     <ul id="city-list"></ul>
     <p id="city-empty" hidden>No cities in this category yet.</p>
     <p id="city-count" role="status"></p>
+
+    <section id="city-weather">
+      <h2>City weather</h2>
+      <form id="weather-form">
+        <div class="field">
+          <label for="weather-city">City</label>
+          <input type="text" id="weather-city" name="weather-city" placeholder="Norfolk, VA" autocomplete="off">
+        </div>
+        <button type="submit" class="button">Search</button>
+      </form>
+      <div id="weather-result" role="status"></div>
+      <p class="weather-credit">Weather data by <a href="https://open-meteo.com/">Open-Meteo.com</a></p>
+    </section>
   </main>
 
   <footer>
