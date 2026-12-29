@@ -33,6 +33,7 @@ body {
   background-color: var(--navy);
   color: var(--off-white);
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px; /* the four text sizes are 40, 32, 24, and 16 */
   line-height: 1.6;
 }
 
@@ -41,18 +42,18 @@ main {
   width: 100%;
   max-width: 64rem;
   margin: 0 auto;
-  padding: 2rem 1rem;
+  padding: 32px 16px;
 }
 
 h1 {
-  margin-bottom: 1rem;
-  font-size: clamp(1.75rem, 7vw, 3rem);
+  margin-bottom: 16px;
+  font-size: 40px;
   line-height: 1.2;
 }
 
 h2 {
-  margin-bottom: 0.5rem;
-  font-size: 1.4rem;
+  margin-bottom: 8px;
+  font-size: 24px;
   line-height: 1.3;
 }
 
@@ -82,13 +83,13 @@ main section > p {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  padding: 0.75rem 1rem;
+  padding: 8px 16px;
   background-color: var(--navy-light);
 }
 
 .site-name {
   color: var(--off-white);
-  font-size: 1.15rem;
+  font-size: 16px;
   font-weight: 700;
   text-decoration: none;
 }
@@ -96,7 +97,7 @@ main section > p {
 #menu-button {
   display: grid;
   gap: 5px;
-  padding: 0.75rem;
+  padding: 16px;
   border: 1px solid var(--light-blue);
   border-radius: 0.5rem;
   background-color: transparent;
@@ -112,7 +113,7 @@ main section > p {
 nav {
   display: none; /* closed until the hamburger is clicked */
   width: 100%;
-  padding-top: 0.75rem;
+  padding-top: 8px;
 }
 
 nav.open {
@@ -122,13 +123,13 @@ nav.open {
 nav ul {
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
+  gap: 8px;
   list-style: none;
 }
 
 nav a {
   display: block;
-  padding: 0.5rem 1rem;
+  padding: 8px 16px;
   border-radius: 0.5rem;
   color: var(--off-white);
   font-weight: 600;
@@ -149,7 +150,7 @@ nav a[aria-current="page"] {
    ============================== */
 .button {
   display: inline-block;
-  padding: 0.75rem 1.5rem;
+  padding: 8px 24px;
   border: 1px solid var(--blue);
   border-radius: 0.5rem;
   background-color: var(--blue);
@@ -173,14 +174,14 @@ nav a[aria-current="page"] {
    Homepage hero
    ============================== */
 .hero {
-  padding: 2rem 0 3rem;
+  padding: 32px 0 0;
 }
 
 .intro {
   position: relative;
   min-height: 6.4em; /* saves room so the page doesn't jump while typing */
   color: var(--light-blue);
-  font-size: 1.25rem;
+  font-size: 24px;
 }
 
 .typing::after {
@@ -197,8 +198,8 @@ nav a[aria-current="page"] {
 .hero-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-top: 1rem;
+  gap: 16px;
+  margin-top: 16px;
 }
 
 /* ==============================
@@ -207,12 +208,12 @@ nav a[aria-current="page"] {
 #city-filters {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
-  margin: 1.5rem 0;
+  gap: 8px;
+  margin: 24px 0;
 }
 
 #city-filters button {
-  padding: 0.5rem 1rem;
+  padding: 8px 16px;
   border: 1px solid var(--light-blue);
   border-radius: 0.5rem;
   background-color: transparent;
@@ -230,7 +231,7 @@ nav a[aria-current="page"] {
 #city-list {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1rem;
+  gap: 16px;
   list-style: none;
 }
 
@@ -238,25 +239,25 @@ nav a[aria-current="page"] {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  padding: 1.25rem;
+  padding: 16px;
   border-radius: 0.75rem;
   background-color: var(--navy-light);
 }
 
 #city-list a {
   margin-top: auto; /* lines the links up along the bottom of a row */
-  padding-top: 1rem;
+  padding-top: 16px;
 }
 
 .category {
   color: var(--light-blue);
-  font-size: 0.9rem;
+  font-size: 16px;
   text-transform: capitalize;
 }
 
 #city-count {
-  margin-top: 1rem;
-  font-size: 0.9rem;
+  margin-top: 16px;
+  font-size: 16px;
 }
 
 /* ==============================
@@ -264,16 +265,16 @@ nav a[aria-current="page"] {
    ============================== */
 #contact-form {
   max-width: 36rem;
-  margin-top: 1.5rem;
+  margin-top: 24px;
 }
 
 .field {
-  margin-bottom: 1.25rem;
+  margin-bottom: 16px;
 }
 
 label {
   display: block;
-  margin-bottom: 0.4rem;
+  margin-bottom: 8px;
   font-weight: 600;
 }
 
@@ -282,7 +283,7 @@ select,
 textarea {
   display: block;
   width: 100%;
-  padding: 0.75rem 1rem;
+  padding: 8px 16px;
   border: 1px solid var(--light-blue);
   border-radius: 0.5rem;
   background-color: var(--navy-light);
@@ -300,12 +301,12 @@ textarea {
 
 .error {
   color: var(--error);
-  font-size: 0.9rem;
+  font-size: 16px;
 }
 
 #form-result {
   max-width: 36rem;
-  margin-top: 1rem;
+  margin-top: 16px;
   font-weight: 600;
 }
 
@@ -313,7 +314,7 @@ textarea {
    City weather search
    ============================== */
 #city-weather {
-  margin-top: 3rem;
+  margin-top: 32px;
 }
 
 #weather-form {
@@ -326,31 +327,31 @@ textarea {
 }
 
 #weather-result {
-  margin: 1rem 0;
+  margin: 16px 0;
 }
 
 .weather-card {
   max-width: 24rem;
-  padding: 1.25rem;
+  padding: 16px;
   border: 1px solid var(--light-blue);
   border-radius: 0.5rem;
   background-color: var(--navy-light);
 }
 
 .weather-card h3 {
-  font-size: 1.25rem;
+  font-size: 24px;
   line-height: 1.3;
 }
 
 .weather-card dl {
-  margin-top: 0.75rem;
+  margin-top: 8px;
 }
 
 /* Label on the left, temperature on the right */
 .weather-card dl div {
   display: flex;
   justify-content: space-between;
-  padding: 0.4rem 0;
+  padding: 8px 0;
   border-top: 1px solid var(--light-blue);
 }
 
@@ -359,29 +360,29 @@ textarea {
 }
 
 .weather-card h4 {
-  margin: 1rem 0 0.5rem;
+  margin: 16px 0 8px;
 }
 
 /* As many columns as will fit */
 .weather-card ol {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(6rem, 1fr));
-  gap: 0.5rem;
+  gap: 8px;
   list-style: none;
 }
 
 .weather-card li {
   display: flex;
   flex-direction: column;
-  padding: 0.5rem;
+  padding: 8px;
   border: 1px solid var(--light-blue);
   border-radius: 0.5rem;
-  font-size: 0.9rem;
+  font-size: 16px;
   text-align: center;
 }
 
 .weather-credit {
-  font-size: 0.9rem;
+  font-size: 16px;
 }
 
 /* ==============================
@@ -389,18 +390,18 @@ textarea {
    ============================== */
 main > p + section,
 main section + section {
-  margin-top: 2.5rem;
+  margin-top: 32px;
 }
 
 #rates {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
-  gap: 1rem;
+  gap: 16px;
   max-width: 36rem;
 }
 
 .rate-card {
-  padding: 1.25rem;
+  padding: 16px;
   border-radius: 0.75rem;
   background-color: var(--navy-light);
 }
@@ -408,7 +409,7 @@ main section + section {
 .rate-card strong {
   display: block;
   color: var(--light-blue);
-  font-size: 2.25rem;
+  font-size: 32px;
   line-height: 1.3;
 }
 
@@ -416,13 +417,13 @@ main section + section {
 #date-form {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
-  gap: 1rem;
+  gap: 16px;
   max-width: 36rem;
 }
 
 #history-status,
 #date-status {
-  margin: 1rem 0;
+  margin: 16px 0;
 }
 
 #rate-history table,
@@ -437,7 +438,7 @@ main section + section {
 #rate-history td,
 #date-results th,
 #date-results td {
-  padding: 0.6rem 1rem;
+  padding: 8px 16px;
   border-bottom: 1px solid var(--navy);
   text-align: left;
 }
@@ -449,7 +450,7 @@ main section + section {
 
 #date-form {
   align-items: start; /* lines up the labels */
-  margin-top: 1rem;
+  margin-top: 16px;
 }
 
 #date-form button {
@@ -480,19 +481,19 @@ input[type="date"] {
 
 #payment-form {
   max-width: 24rem;
-  margin-top: 1rem;
+  margin-top: 16px;
 }
 
 #payment-result {
-  margin: 1rem 0;
-  font-size: 1.25rem;
+  margin: 16px 0;
+  font-size: 24px;
   font-weight: 700;
 }
 
 .fine-print {
   max-width: 60ch;
-  margin-top: 1.5rem;
-  font-size: 0.85rem;
+  margin-top: 24px;
+  font-size: 16px;
 }
 
 /* ==============================
@@ -511,9 +512,9 @@ textarea:focus-visible {
    Footer
    ============================== */
 footer {
-  padding: 1.5rem 1rem;
+  padding: 24px 16px;
   background-color: var(--navy-light);
-  font-size: 0.9rem;
+  font-size: 16px;
   text-align: center;
 }
 
@@ -533,11 +534,11 @@ footer {
 
   nav ul {
     flex-direction: row;
-    gap: 0.5rem;
+    gap: 8px;
   }
 
   main {
-    padding: 3rem 1.5rem;
+    padding: 48px 24px;
   }
 
   .intro {
