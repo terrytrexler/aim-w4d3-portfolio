@@ -5,6 +5,7 @@
   --navy: hsl(225 65% 10%);       /* page background */
   --navy-light: hsl(222 52% 17%); /* cards and form boxes */
   --blue: hsl(216 80% 44%);       /* buttons and current page */
+  --blue-hover: hsl(216 80% 50%); /* buttons with the mouse on them */
   --light-blue: hsl(213 85% 78%); /* links and borders */
   --off-white: hsl(220 33% 98%);  /* text */
   --error: hsl(0 100% 82%);       /* form errors only */
@@ -497,6 +498,65 @@ input[type="date"] {
 }
 
 /* ==============================
+   Hover effects for links, buttons, and cards
+   ============================== */
+a,
+.button,
+#city-filters button,
+#menu-button,
+#city-list li,
+.rate-card,
+.weather-card {
+  transition: all 0.2s ease;
+}
+
+/* Only for devices with a mouse, so effects don't get stuck on after a tap */
+@media (hover: hover) {
+  a:hover {
+    color: var(--off-white);
+  }
+
+  .button:not(:disabled):hover,
+  #city-filters button:hover,
+  #menu-button:hover {
+    transform: translateY(-1px); /* up 1px */
+  }
+
+  .button:not(:disabled):hover,
+  #city-filters button[aria-pressed="true"]:hover {
+    background-color: var(--blue-hover);
+  }
+
+  /* See-through buttons get a light tint instead */
+  .button-outline:not(:disabled):hover,
+  #city-filters button[aria-pressed="false"]:hover,
+  #menu-button:hover {
+    background-color: hsl(213 85% 78% / 0.15);
+  }
+
+  #city-list li:hover,
+  .rate-card:hover,
+  .weather-card:hover {
+    box-shadow:
+      0 0 0 1px hsl(213 85% 78% / 0.5),
+      0 0 16px hsl(213 85% 78% / 0.25);
+  }
+}
+
+/* For people who turn on "reduce motion" on their device */
+@media (prefers-reduced-motion: reduce) {
+  a,
+  .button,
+  #city-filters button,
+  #menu-button,
+  #city-list li,
+  .rate-card,
+  .weather-card {
+    transition: none;
+  }
+}
+
+/* ==============================
    Focus states (keyboard)
    ============================== */
 a:focus-visible,
@@ -519,9 +579,9 @@ footer {
 }
 
 /* ==============================
-   MEDIA QUERY: tablets and desktops (768px and wider)
+   MEDIA QUERY: desktops (769px and wider)
    ============================== */
-@media (min-width: 768px) {
+@media (min-width: 769px) {
   #menu-button {
     display: none;
   }
@@ -547,5 +607,29 @@ footer {
 
   #city-list {
     grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ==============================
+   MEDIA QUERY: phones and tablets (768px and narrower)
+   ============================== */
+@media (max-width: 768px) {
+  body {
+    font-size: 16px; /* smallest text size */
+  }
+
+  /* One column */
+  #city-list,
+  #rates,
+  #history-controls,
+  #date-form {
+    grid-template-columns: 1fr;
+  }
+
+  /* Big enough to tap with a thumb */
+  .button,
+  #city-filters button,
+  #menu-button {
+    min-height: 44px;
   }
 }
