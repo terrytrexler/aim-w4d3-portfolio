@@ -74,6 +74,42 @@
       </table>
     </section>
 
+    <section id="date-search">
+      <h2>Search by date</h2>
+      <p>30-year rates go back to April 1971, and 15-year rates to August 1991.</p>
+      <form id="date-form" novalidate>
+        <div>
+          <label for="date-loan">Loan</label>
+          <select id="date-loan">
+            <option value="30">30-year</option>
+            <option value="15">15-year</option>
+          </select>
+        </div>
+        <div>
+          <label for="date-start">Start date</label>
+          <input type="date" id="date-start" min="1971-04-02">
+        </div>
+        <div>
+          <label for="date-end">End date</label>
+          <input type="date" id="date-end" min="1971-04-02">
+        </div>
+        <button type="submit" class="button">Search</button>
+      </form>
+      <p id="date-status" role="status"></p>
+      <div id="date-results" class="table-scroll" tabindex="0" role="region" aria-label="Search results" hidden>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Week of</th>
+              <th scope="col">Rate</th>
+              <th scope="col">Change</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
     <section>
       <h2>Payment calculator</h2>
       <form id="payment-form" novalidate>

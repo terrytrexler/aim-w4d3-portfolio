@@ -1,22 +1,9 @@
 // Runs on Vercel, not in the browser, so visitors never see the FRED key.
 // The page asks this file for rates, and this file asks FRED.
+const { getWeeks } = require("../lib/fred.js");
 
 async function getSeries(id) {
-  const url = new URL("https://api.stlouisfed.org/fred/series/observations");
-  url.search = new URLSearchParams({
-    series_id: id,
-    api_key: process.env.FRED_API_KEY, // the secret saved in Vercel
-    file_type: "json",
-    sort_order: "desc", // newest first
-    limit: "53" // this week, plus the 52 weeks before it
-  });
-
-  const response = await fetch(url, { signal: AbortSignal.timeout(8000) });
-  if (!response.ok) throw new Error(`FRED answered with ${response.status}`);
-  const data = await response.json();
-
-  // FRED uses "." when a week has no number
-  const weeks = data.observations.filter((week) => week.value !== ".");
+  const weeks = await getWeeks(id, { limit: "53" }); // this week, plus the 52 before it
   if (weeks.length === 0) throw new Error("FRED sent no rates");
 
   const newest = weeks[0];
@@ -31,8 +18,6 @@ async function getSeries(id) {
 
 module.exports = async (request, response) => {
   try {
-    if (!process.env.FRED_API_KEY) throw new Error("FRED_API_KEY is not set");
-
     const [thirtyYear, fifteenYear] = await Promise.all([
       getSeries("MORTGAGE30US"),
       getSeries("MORTGAGE15US")

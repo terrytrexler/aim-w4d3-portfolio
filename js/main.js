@@ -373,20 +373,14 @@ if (ratesBox) {
     return difference > 0 ? `+${difference}` : difference;
   }
 
-  // Reads the three controls, then redraws the table to match.
-  // It uses the rates we already have, so it never calls the API again.
-  function renderRateHistory() {
-    const section = document.querySelector("#rate-history");
-    const table = section.querySelector("table");
-    const tableBody = section.querySelector("tbody");
-    const status = document.querySelector("#history-status");
-    const allWeeks = weeklyRates[historyLoan.value]; // newest first
-
-    const rows = allWeeks.slice(0, Number(historyWeeks.value)).map((week, index) => {
-      return [showDate(week.date), `${week.rate.toFixed(2)}%`, showChange(week, allWeeks[index + 1])];
+  // Turns a list of weeks (newest first) into the text for each table row
+  function makeRows(weeks) {
+    return weeks.map((week, index) => {
+      return [showDate(week.date), `${week.rate.toFixed(2)}%`, showChange(week, weeks[index + 1])];
     });
-    if (historySort.value === "oldest") rows.reverse();
+  }
 
+  function drawRows(tableBody, rows) {
     tableBody.textContent = ""; // clear old rows first
     rows.forEach((cells) => {
       const row = document.createElement("tr");
@@ -397,6 +391,19 @@ if (ratesBox) {
       });
       tableBody.append(row);
     });
+  }
+
+  // Reads the three controls, then redraws the table to match.
+  // It uses the rates we already have, so it never calls the API again.
+  function renderRateHistory() {
+    const section = document.querySelector("#rate-history");
+    const table = section.querySelector("table");
+    const tableBody = section.querySelector("tbody");
+    const status = document.querySelector("#history-status");
+
+    const rows = makeRows(weeklyRates[historyLoan.value]).slice(0, Number(historyWeeks.value));
+    if (historySort.value === "oldest") rows.reverse();
+    drawRows(tableBody, rows);
 
     section.hidden = false;
     table.hidden = rows.length === 0;
@@ -404,6 +411,55 @@ if (ratesBox) {
       ? "No rates to show."
       : `Showing ${rows.length} weeks of the ${historyLoan.value}-year rate`;
   }
+
+  // ----- Search by date -----
+  const dateForm = document.querySelector("#date-form");
+  const dateButton = dateForm.querySelector("button");
+  const dateStatus = document.querySelector("#date-status");
+  const dateResults = document.querySelector("#date-results");
+
+  async function searchDates(loan, start, end) {
+    dateStatus.textContent = "Loading...";
+    dateButton.disabled = true;
+
+    try {
+      const response = await fetch(`/api/history?loan=${loan}&start=${start}&end=${end}`);
+      if (!response.ok) throw new Error(`The API answered with ${response.status}`);
+      const data = await response.json();
+      const weeks = toWeeklyRates(data.observations);
+
+      if (weeks.length === 0) {
+        dateStatus.textContent = "No rates in that time period. Rates come out once a week, so try a longer one.";
+        return;
+      }
+
+      drawRows(dateResults.querySelector("tbody"), makeRows(weeks));
+      dateResults.hidden = false;
+      dateResults.scrollTop = 0;
+      dateStatus.textContent = `Found ${weeks.length} ${weeks.length === 1 ? "week" : "weeks"} of the ${loan}-year rate, newest first`;
+    } catch (error) {
+      console.error(error);
+      dateStatus.textContent = "Couldn't load the rates. Please try again.";
+    } finally {
+      dateButton.disabled = false;
+    }
+  }
+
+  dateForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    dateResults.hidden = true; // clear the last search
+
+    const start = document.querySelector("#date-start").value;
+    const end = document.querySelector("#date-end").value;
+
+    if (start === "" || end === "") {
+      dateStatus.textContent = "Please pick a start date and an end date.";
+    } else if (start > end) {
+      dateStatus.textContent = "The start date needs to be before the end date.";
+    } else {
+      searchDates(document.querySelector("#date-loan").value, start, end);
+    }
+  });
 
   // Puts the live rate for the chosen loan length in the rate box
   function fillRate() {
