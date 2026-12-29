@@ -24,7 +24,8 @@ async function getSeries(id) {
   return {
     rate: Number(newest.value),
     date: newest.date,
-    yearAgo: Number(oldest.value)
+    yearAgo: Number(oldest.value),
+    observations: weeks // the full list from FRED, for the page to use
   };
 }
 

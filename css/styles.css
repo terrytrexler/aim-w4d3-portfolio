@@ -412,6 +412,35 @@ main section + section {
   line-height: 1.3;
 }
 
+#history-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: 1rem;
+  max-width: 36rem;
+}
+
+#history-status {
+  margin: 1rem 0;
+}
+
+#rate-history table {
+  width: 100%;
+  max-width: 36rem;
+  border-collapse: collapse;
+  background-color: var(--navy-light);
+}
+
+#rate-history th,
+#rate-history td {
+  padding: 0.6rem 1rem;
+  border-bottom: 1px solid var(--navy);
+  text-align: left;
+}
+
+#rate-history th {
+  color: var(--light-blue);
+}
+
 #payment-form {
   max-width: 24rem;
   margin-top: 1rem;

@@ -33,6 +33,47 @@
       <div id="rates" role="status"></div>
     </section>
 
+    <!-- Hidden until js/main.js has an answer from the API -->
+    <section id="rate-history" hidden>
+      <h2>Past weeks</h2>
+      <div id="history-controls">
+        <div>
+          <label for="history-loan">Loan</label>
+          <select id="history-loan">
+            <option value="30">30-year</option>
+            <option value="15">15-year</option>
+          </select>
+        </div>
+        <div>
+          <label for="history-weeks">Show</label>
+          <select id="history-weeks">
+            <option value="5">5 weeks</option>
+            <option value="10" selected>10 weeks</option>
+            <option value="25">25 weeks</option>
+            <option value="52">52 weeks</option>
+          </select>
+        </div>
+        <div>
+          <label for="history-sort">Sort</label>
+          <select id="history-sort">
+            <option value="newest">Newest first</option>
+            <option value="oldest">Oldest first</option>
+          </select>
+        </div>
+      </div>
+      <p id="history-status" role="status"></p>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Week of</th>
+            <th scope="col">Rate</th>
+            <th scope="col">Change</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
     <section>
       <h2>Payment calculator</h2>
       <form id="payment-form" novalidate>
