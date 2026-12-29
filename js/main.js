@@ -321,3 +321,96 @@ if (weatherForm) {
     searchWeather(city);
   });
 }
+
+// ===== Mortgage Rates page: live rates and payment calculator =====
+const ratesBox = document.querySelector("#rates");
+
+if (ratesBox) {
+  const paymentForm = document.querySelector("#payment-form");
+  const paymentResult = document.querySelector("#payment-result");
+  const yearsSelect = document.querySelector("#years");
+  const rateInput = document.querySelector("#rate");
+  let liveRates = null; // filled in when the rates arrive
+
+  function makeRateCard(title, info) {
+    const card = document.createElement("div");
+    card.className = "rate-card";
+
+    const name = document.createElement("p");
+    name.textContent = title;
+    const rate = document.createElement("strong");
+    rate.textContent = `${info.rate.toFixed(2)}%`;
+    const yearAgo = document.createElement("p");
+    yearAgo.textContent = `A year ago: ${info.yearAgo.toFixed(2)}%`;
+    const date = document.createElement("p");
+    // T00:00 keeps the date from shifting a day in US time zones
+    const day = new Date(`${info.date}T00:00`).toLocaleDateString("en-US", { dateStyle: "medium" });
+    date.textContent = `Week of ${day}`;
+
+    card.append(name, rate, yearAgo, date);
+    return card;
+  }
+
+  // Puts the live rate for the chosen loan length in the rate box
+  function fillRate() {
+    if (!liveRates) return;
+    const info = yearsSelect.value === "30" ? liveRates.thirtyYear : liveRates.fifteenYear;
+    rateInput.value = info.rate;
+  }
+
+  async function loadRates() {
+    ratesBox.textContent = "Loading...";
+
+    try {
+      // This is our own file, api/rates.js. It keeps the FRED key hidden.
+      const response = await fetch("/api/rates");
+      if (!response.ok) throw new Error(`The API answered with ${response.status}`);
+      liveRates = await response.json();
+      console.log("Response from FRED:", liveRates); // see the data shape in DevTools
+
+      ratesBox.textContent = "";
+      ratesBox.append(
+        makeRateCard("30-year fixed", liveRates.thirtyYear),
+        makeRateCard("15-year fixed", liveRates.fifteenYear)
+      );
+      if (rateInput.value === "") fillRate(); // don't replace a rate someone typed
+    } catch (error) {
+      console.error(error);
+      ratesBox.textContent = "Couldn't load the rates. You can still type your own rate below.";
+    }
+  }
+
+  // The standard formula for a fixed-rate loan
+  function monthlyPayment(loan, yearlyRate, years) {
+    const months = years * 12;
+    const monthlyRate = yearlyRate / 100 / 12;
+    if (monthlyRate === 0) return loan / months;
+    return loan * monthlyRate / (1 - (1 + monthlyRate) ** -months);
+  }
+
+  yearsSelect.addEventListener("change", fillRate);
+
+  paymentForm.addEventListener("submit", (e) => {
+    e.preventDefault(); // stop the page from reloading
+
+    // valueAsNumber is NaN when a box is empty, and NaN fails every check below
+    const price = document.querySelector("#price").valueAsNumber;
+    const down = document.querySelector("#down").valueAsNumber;
+    const rate = rateInput.valueAsNumber;
+
+    if (!(price > 0)) {
+      paymentResult.textContent = "Please enter a home price.";
+    } else if (!(down >= 0 && down < 100)) {
+      paymentResult.textContent = "Please enter a down payment from 0 to 99.";
+    } else if (!(rate >= 0 && rate <= 30)) {
+      paymentResult.textContent = "Please enter an interest rate from 0 to 30.";
+    } else {
+      const loan = price * (1 - down / 100);
+      const payment = monthlyPayment(loan, rate, Number(yearsSelect.value));
+      const dollars = payment.toLocaleString("en-US", { style: "currency", currency: "USD" });
+      paymentResult.textContent = `About ${dollars} a month`;
+    }
+  });
+
+  loadRates();
+}

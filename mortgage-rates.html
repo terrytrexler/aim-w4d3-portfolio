@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mortgage Rates | Terry TreXler</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-name" href="index.html">Terry TreXler</a>
+    <button type="button" id="menu-button" aria-expanded="false" aria-controls="menu" aria-label="Menu">
+      <span class="bar"></span>
+      <span class="bar"></span>
+      <span class="bar"></span>
+    </button>
+    <nav id="menu" aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="city-blogs.html">City Blogs</a></li>
+        <li><a href="mortgage-rates.html" aria-current="page">Mortgage Rates</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Mortgage Rates</h1>
+    <p>Average US rates for fixed-rate home loans, updated every week.</p>
+
+    <section>
+      <h2>This week</h2>
+      <div id="rates" role="status"></div>
+    </section>
+
+    <section>
+      <h2>Payment calculator</h2>
+      <form id="payment-form" novalidate>
+        <div class="field">
+          <label for="price">Home price ($)</label>
+          <input type="number" id="price" name="price" min="1" step="any" inputmode="decimal" placeholder="350000">
+        </div>
+        <div class="field">
+          <label for="down">Down payment (%)</label>
+          <input type="number" id="down" name="down" min="0" max="99" step="any" inputmode="decimal" value="10">
+        </div>
+        <div class="field">
+          <label for="years">Loan length</label>
+          <select id="years" name="years">
+            <option value="30">30 years</option>
+            <option value="15">15 years</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="rate">Interest rate (%)</label>
+          <input type="number" id="rate" name="rate" min="0" max="30" step="any" inputmode="decimal">
+        </div>
+        <button type="submit" class="button">Calculate</button>
+      </form>
+      <p id="payment-result" role="status"></p>
+      <p class="fine-print">This is only an estimate, not a loan offer. It covers the loan and interest. Taxes, insurance, and other fees are extra.</p>
+    </section>
+
+    <p class="fine-print">Rates: Freddie Mac, Primary Mortgage Market Survey&reg;, retrieved from <a href="https://fred.stlouisfed.org/series/MORTGAGE30US">FRED</a>, Federal Reserve Bank of St. Louis. This product uses the FRED&reg; API but is not endorsed or certified by the Federal Reserve Bank of St. Louis. By using this page, you agree to the <a href="https://fred.stlouisfed.org/docs/api/terms_of_use.html">FRED&reg; API Terms of Use</a>.</p>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Terry TreXler. All rights reserved.</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
