@@ -498,12 +498,15 @@ input[type="date"] {
 }
 
 /* ==============================
-   Hover effects for links, buttons, and cards
+   Hover effects for links, buttons, form boxes, and cards
    ============================== */
 a,
 .button,
 #city-filters button,
 #menu-button,
+input,
+select,
+textarea,
 #city-list li,
 .rate-card,
 .weather-card {
@@ -534,6 +537,15 @@ a,
     background-color: hsl(213 85% 78% / 0.15);
   }
 
+  input:hover,
+  select:hover,
+  textarea:hover {
+    background-color: hsl(222 52% 23%); /* a little lighter than --navy-light */
+  }
+
+  input:hover,
+  select:hover,
+  textarea:hover,
   #city-list li:hover,
   .rate-card:hover,
   .weather-card:hover {
@@ -549,6 +561,9 @@ a,
   .button,
   #city-filters button,
   #menu-button,
+  input,
+  select,
+  textarea,
   #city-list li,
   .rate-card,
   .weather-card {
