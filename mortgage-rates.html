@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mortgage Rates | Terry TreXler</title>
+  <title>Mortgage Calculator | Terry TreXler</title>
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
@@ -18,100 +18,18 @@
       <ul>
         <li><a href="index.html">Home</a></li>
         <li><a href="city-blogs.html">City Blogs</a></li>
-        <li><a href="mortgage-rates.html" aria-current="page">Mortgage Rates</a></li>
+        <li><a href="mortgage-rates.html" aria-current="page">Mortgage Calculator</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
     </nav>
   </header>
 
   <main>
-    <h1>Mortgage Rates</h1>
-    <p>Average US rates for fixed-rate home loans, updated every week.</p>
+    <h1>Mortgage Calculator</h1>
+    <p>Estimate the monthly payment on a home. A lender can tell you what interest rate to use.</p>
 
     <section>
-      <h2>This week</h2>
-      <div id="rates" role="status"></div>
-    </section>
-
-    <!-- Hidden until js/main.js has an answer from the API -->
-    <section id="rate-history" hidden>
-      <h2>Past weeks</h2>
-      <div id="history-controls">
-        <div>
-          <label for="history-loan">Loan</label>
-          <select id="history-loan">
-            <option value="30">30-year</option>
-            <option value="15">15-year</option>
-          </select>
-        </div>
-        <div>
-          <label for="history-weeks">Show</label>
-          <select id="history-weeks">
-            <option value="5">5 weeks</option>
-            <option value="10" selected>10 weeks</option>
-            <option value="25">25 weeks</option>
-            <option value="52">52 weeks</option>
-          </select>
-        </div>
-        <div>
-          <label for="history-sort">Sort</label>
-          <select id="history-sort">
-            <option value="newest">Newest first</option>
-            <option value="oldest">Oldest first</option>
-          </select>
-        </div>
-      </div>
-      <p id="history-status" role="status"></p>
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">Week of</th>
-            <th scope="col">Rate</th>
-            <th scope="col">Change</th>
-          </tr>
-        </thead>
-        <tbody></tbody>
-      </table>
-    </section>
-
-    <section id="date-search">
-      <h2>Search by date</h2>
-      <p>30-year rates go back to April 1971, and 15-year rates to August 1991.</p>
-      <form id="date-form" novalidate>
-        <div>
-          <label for="date-loan">Loan</label>
-          <select id="date-loan">
-            <option value="30">30-year</option>
-            <option value="15">15-year</option>
-          </select>
-        </div>
-        <div>
-          <label for="date-start">Start date</label>
-          <input type="date" id="date-start" min="1971-04-02">
-        </div>
-        <div>
-          <label for="date-end">End date</label>
-          <input type="date" id="date-end" min="1971-04-02">
-        </div>
-        <button type="submit" class="button">Search</button>
-      </form>
-      <p id="date-status" role="status"></p>
-      <div id="date-results" class="table-scroll" tabindex="0" role="region" aria-label="Search results" hidden>
-        <table>
-          <thead>
-            <tr>
-              <th scope="col">Week of</th>
-              <th scope="col">Rate</th>
-              <th scope="col">Change</th>
-            </tr>
-          </thead>
-          <tbody></tbody>
-        </table>
-      </div>
-    </section>
-
-    <section>
-      <h2>Payment calculator</h2>
+      <h2>Your numbers</h2>
       <form id="payment-form" novalidate>
         <div class="field">
           <label for="price">Home price ($)</label>
@@ -130,15 +48,13 @@
         </div>
         <div class="field">
           <label for="rate">Interest rate (%)</label>
-          <input type="number" id="rate" name="rate" min="0" max="30" step="any" inputmode="decimal">
+          <input type="number" id="rate" name="rate" min="0" max="30" step="any" inputmode="decimal" placeholder="6.5">
         </div>
         <button type="submit" class="button">Calculate</button>
       </form>
       <p id="payment-result" role="status"></p>
       <p class="fine-print">This is only an estimate, not a loan offer. It covers the loan and interest. Taxes, insurance, and other fees are extra.</p>
     </section>
-
-    <p class="fine-print">Rates: Freddie Mac, Primary Mortgage Market Survey&reg;, retrieved from <a href="https://fred.stlouisfed.org/series/MORTGAGE30US">FRED</a>, Federal Reserve Bank of St. Louis. This product uses the FRED&reg; API but is not endorsed or certified by the Federal Reserve Bank of St. Louis. By using this page, you agree to the <a href="https://fred.stlouisfed.org/docs/api/terms_of_use.html">FRED&reg; API Terms of Use</a>.</p>
   </main>
 
   <footer>
